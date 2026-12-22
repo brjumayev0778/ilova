@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>BirZum hamkorlar</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:var(--tg-theme-secondary-bg-color,#eef2f0);--card:var(--tg-theme-section-bg-color,var(--tg-theme-bg-color,#fff));--text:var(--tg-theme-text-color,#14211b);
+--hint:var(--tg-theme-subtitle-text-color,#64726b);--line:color-mix(in srgb,var(--text) 10%,transparent);--soft:color-mix(in srgb,var(--text) 5%,transparent);
+--accent:#0a7d4f;--on:#fff;--tint:color-mix(in srgb,var(--accent) 12%,var(--card));--warn:#a45a00;--bad:#c0392b;--r:16px;
+--top:max(env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--bot:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
+.dark{--accent:#3ecb8d;--on:#06281a;--warn:#f0b35c;--bad:#ff8a7a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{overscroll-behavior:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:640px;margin:0 auto;padding:calc(var(--top) + 14px) 14px calc(var(--bot) + 92px);min-height:100%}
+h1{font-size:24px;line-height:1.2;margin:4px 2px 14px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:15px;margin:22px 4px 8px;color:var(--hint);font-weight:600}
+p{margin:0}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden}
+.pad{padding:14px 16px}
+.stack{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;min-height:52px;color:inherit;text-decoration:none}
+.row+.row{border-top:1px solid var(--line)}
+.row:active,.tile:active{background:var(--soft)}
+.row .grow{flex:1;min-width:0}
+.row svg.end{width:18px;height:18px;color:var(--hint);flex:none}
+.sub{color:var(--hint);font-size:14px}
+.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:10px 18px;border-radius:14px;background:var(--accent);color:var(--on);font-weight:600;text-align:center;text-decoration:none}
+.btn.alt{background:var(--tint);color:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn svg,.ico svg{width:21px;height:21px}
+.ico{width:38px;height:38px;border-radius:11px;background:var(--tint);color:var(--accent);display:grid;place-items:center;flex:none}
+.field{display:block;width:100%;background:var(--card);border:1.5px solid transparent;border-radius:14px;padding:13px 15px;outline:0}
+.field:focus{border-color:var(--accent)}
+textarea.field{min-height:128px;resize:none}
+label.cap{display:block;margin:16px 4px 6px;font-size:14px;color:var(--hint)}
+.search{position:relative;margin-bottom:12px}
+.search svg{position:absolute;left:14px;top:14px;width:20px;height:20px;color:var(--hint);pointer-events:none}
+.search input{padding-left:43px}
+.hero{background:var(--accent);color:var(--on);border-radius:20px;padding:18px;width:100%;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.hero b{display:block;font-size:17px}.hero span{opacity:.88;font-size:14px}
+.hero svg{width:30px;height:30px;flex:none}
+.note{border-radius:14px;padding:12px 15px;background:color-mix(in srgb,var(--warn) 14%,var(--card));margin-bottom:12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:12px;background:var(--card);min-height:44px;border:1.5px solid transparent}
+.chip[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:8px;background:var(--soft);white-space:nowrap}
+.tag.new{background:var(--tint);color:var(--accent)}.tag.in_progress{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}.tag.answered{background:var(--accent);color:var(--on)}
+.num{font-variant-numeric:tabular-nums;font-weight:700}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line)}details:first-child{border:0}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary span{flex:1}summary svg{width:18px;height:18px;color:var(--hint);transition:transform .18s}
+details[open] summary svg{transform:rotate(90deg)}
+details .pre{padding:0 16px 16px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(var(--bot) + 6px);z-index:5}
+nav>div{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;margin:0 auto}
+nav button{display:grid;justify-items:center;gap:3px;padding:5px 2px;font-size:12px;color:var(--hint);border-radius:12px;min-height:50px;min-width:0}
+nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav svg{width:24px;height:24px}
+nav [aria-current=page]{color:var(--accent);font-weight:600}
+nav .add svg{background:var(--accent);color:var(--on);border-radius:10px;padding:4px;width:30px;height:30px;margin:-3px 0}
+.center{min-height:calc(100vh - 120px);display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px;max-width:380px;margin:0 auto}
+.center .ico{width:72px;height:72px;border-radius:22px}.center .ico svg{width:36px;height:36px}
+.center h1{margin:0}.center .btn{min-width:220px}
+.empty{text-align:center;padding:38px 20px;color:var(--hint)}
+.sk{height:62px;border-radius:var(--r);background:var(--card);margin-bottom:10px;animation:p 1.1s ease-in-out infinite alternate}
+@keyframes p{to{opacity:.5}}
+.msg{max-width:86%;padding:11px 14px;border-radius:18px;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{justify-self:end;background:var(--accent);color:var(--on);border-bottom-right-radius:6px}
+.msg.ai{justify-self:start;background:var(--card);border-bottom-left-radius:6px}
+.msg .sub{margin-top:8px;font-size:13px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts button{padding:8px 12px;border-radius:10px;background:var(--soft);min-height:40px;font-size:15px}
+.ask{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:10px 14px calc(var(--bot) + 10px);z-index:6}
+.ask form{display:flex;gap:8px;max-width:612px;margin:0 auto;align-items:end}
+.ask textarea{scrollbar-width:none;min-height:50px;max-height:130px;height:50px}
+.ask .btn{width:50px;padding:0;flex:none}
+.file{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--card);border-radius:12px}
+.file button{width:44px;height:44px;display:grid;place-items:center;color:var(--hint)}.file button svg{width:18px;height:18px}
+#toast{position:fixed;left:50%;bottom:calc(var(--bot) + 96px);transform:translateX(-50%);background:var(--text);color:var(--card);padding:11px 17px;border-radius:12px;z-index:9;max-width:88%;text-align:center;font-size:15px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--accent);min-height:44px;font-weight:600}.back svg{width:18px;height:18px;transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="view" aria-live="polite"></main>
+<nav id="nav" hidden><div></div></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const APP_ID = "fb3421d3e329c36d", REPO = "brjumayev0778/ilova";
+const tg = window.Telegram && Telegram.WebApp, initData = tg ? tg.initData : "";
+const store = {get(k){try{return JSON.parse(localStorage.getItem("vt_"+k))}catch{return null}}, set(k,v){try{localStorage.setItem("vt_"+k,JSON.stringify(v))}catch{}}};
+
+const L = {
+uz:{faq:"Savollar",mine:"Murojaatlar",send:"Yuborish",stores:"Do‘konlar",more:"Yana",hello:"Salom",search_q:"Savolni qidiring",search_s:"Do‘kon, tuman yoki manzil",nothing:"Hech narsa topilmadi",
+ai:"AI yordamchi",ai_sub:"Savol bering, qoidalar asosida javob beradi",ai_hi:"Savolingizni yozing. Javob topolmasam, murojaat yuborishga yordam beraman.\n\nPasport, JSHSHIR yoki karta raqamini yozmang.",ai_ph:"Savolingiz",ai_wait:"Javob qidirilmoqda…",ai_no:"Bu savolga qoidalarimizdan aniq javob topmadim. Murojaat yuborsangiz, mas’ul xodim javob beradi.",ai_busy:"AI yordamchi hozir band. Birozdan so‘ng urinib ko‘ring.",ai_note:"AI javobi, xato bo‘lishi mumkin",
+no_req:"Sizda hozircha murojaat yo‘q",new_req:"Yangi murojaat",kind:"Turi",store:"Do‘kon",no_store:"Do‘konsiz",text:"Matn",text_ph:"Nima bo‘ldi? Ariza raqami va holatini yozsangiz, tezroq yordam beramiz.",add_file:"Rasm yoki fayl qo‘shish",add_loc:"Joylashuvni qo‘shish",loc_ok:"Joylashuv qo‘shildi",loc_no:"Joylashuvni olib bo‘lmadi",sending:"Yuborilmoqda…",
+sent:"Murojaat qabul qilindi",sent_no:"Raqami",sent_open:"Mas’ul xodim tez orada javob beradi. Javob bot chatiga ham keladi.",sent_closed:"Hozir ish vaqti emas, ish vaqtida ko‘rib chiqiladi. Javob bot chatiga ham keladi.",added:"Ma’lumot murojaatga qo‘shildi",view:"Murojaatni ko‘rish",
+dup:"Sizda shu turdagi ochiq murojaat bor: #",dup_add:"Shunga qo‘shish",dup_new:"Yangisini ochish",
+new:"Yangi",in_progress:"Ko‘rib chiqilmoqda",answered:"Javob berildi",closed:"Yopildi",queue:"Navbat",place:"-o‘rin",wait:"Kutmoqda",min:"daqiqa",staff:"Mas’ul xodim",answer:"Javob",files:"Ilovalar",sent_at:"Yuborilgan",
+pay:"To‘lov qilish",pay_sub:"To‘lov ID raqami shartnoma grafigida yozilgan",call:"Qo‘ng‘iroq qilish",links:"Sahifalarimiz",lang:"Til",partner:"Hamkor bo‘lish",group:"Hamkorlar guruhi",hours:"Ish vaqti",in_bot:"Botda ochiladi",map:"Xaritada ochish",areas:"Hududlar",back:"Orqaga",
+paused:"Murojaatlar vaqtincha qabul qilinmayapti",reg:"Telefon raqamingizni tasdiqlang",reg_sub:"Ilovadan foydalanish uchun raqamingizni Telegram orqali bir marta yuboring.",reg_btn:"Raqamni yuborish",reg_wait:"Raqam tekshirilmoqda…",
+down:"Server bilan aloqa yo‘q",down_sub:"Ilova vaqtincha ishlamayapti. Bir daqiqadan so‘ng yangilang yoki botdagi menyudan foydalaning: hamma bo‘limlar u yerda ham bor.",refresh:"Yangilash",to_bot:"Botga qaytish",connecting:"Ulanmoqda…",outside:"Ilovani Telegram ichidan oching",outside_sub:"Botdagi «Ilova» tugmasini bosing.",
+e_empty:"Matn yozing yoki fayl qo‘shing",e_files:"Ko‘pi bilan 10 ta fayl, har biri 20 MB va jami 45 MB gacha",e_busy:"Juda tez-tez bosildi. Biroz kuting",e_send:"Yuborib bo‘lmadi. Qayta urinib ko‘ring",e_start:"Avval botni oching va «Start» bosing",thanks:"Rahmat!"},
+ru:{faq:"Вопросы",mine:"Обращения",send:"Отправить",stores:"Магазины",more:"Ещё",hello:"Здравствуйте",search_q:"Найти вопрос",search_s:"Магазин, район или адрес",nothing:"Ничего не найдено",
+ai:"AI-помощник",ai_sub:"Задайте вопрос, ответит по правилам",ai_hi:"Напишите вопрос. Если не найду ответа, помогу отправить обращение.\n\nНе указывайте паспорт, ПИНФЛ или номер карты.",ai_ph:"Ваш вопрос",ai_wait:"Ищу ответ…",ai_no:"Я не нашёл точного ответа в наших правилах. Отправьте обращение, и вам ответит сотрудник.",ai_busy:"AI-помощник сейчас занят. Попробуйте чуть позже.",ai_note:"Ответ AI, возможны ошибки",
+no_req:"У вас пока нет обращений",new_req:"Новое обращение",kind:"Тип",store:"Магазин",no_store:"Без магазина",text:"Текст",text_ph:"Что случилось? Укажите номер и статус заявки, так мы поможем быстрее.",add_file:"Добавить фото или файл",add_loc:"Добавить геопозицию",loc_ok:"Геопозиция добавлена",loc_no:"Не удалось получить геопозицию",sending:"Отправляется…",
+sent:"Обращение принято",sent_no:"Номер",sent_open:"Сотрудник скоро ответит. Ответ придёт и в чат бота.",sent_closed:"Сейчас нерабочее время, рассмотрим в рабочие часы. Ответ придёт и в чат бота.",added:"Данные добавлены к обращению",view:"Открыть обращение",
+dup:"У вас уже есть открытое обращение этого типа: #",dup_add:"Добавить к нему",dup_new:"Создать новое",
+new:"Новое",in_progress:"На рассмотрении",answered:"Есть ответ",closed:"Закрыто",queue:"Очередь",place:"-е место",wait:"Ожидает",min:"мин",staff:"Сотрудник",answer:"Ответ",files:"Вложения",sent_at:"Отправлено",
+pay:"Оплата",pay_sub:"ID для оплаты указан в графике платежей договора",call:"Позвонить",links:"Наши страницы",lang:"Язык",partner:"Стать партнёром",group:"Группа партнёров",hours:"Часы работы",in_bot:"Откроется в боте",map:"Открыть на карте",areas:"Регионы",back:"Назад",
+paused:"Приём обращений временно приостановлен",reg:"Подтвердите номер телефона",reg_sub:"Чтобы пользоваться приложением, один раз отправьте свой номер через Telegram.",reg_btn:"Отправить номер",reg_wait:"Проверяем номер…",
+down:"Нет связи с сервером",down_sub:"Приложение временно не работает. Обновите через минуту или пользуйтесь меню бота: там есть все разделы.",refresh:"Обновить",to_bot:"Вернуться в бот",connecting:"Подключение…",outside:"Откройте приложение в Telegram",outside_sub:"Нажмите кнопку «Ilova» в боте.",
+e_empty:"Напишите текст или добавьте файл",e_files:"Не более 10 файлов, каждый до 20 МБ, всего до 45 МБ",e_busy:"Слишком часто. Немного подождите",e_send:"Не удалось отправить. Попробуйте ещё раз",e_start:"Сначала откройте бота и нажмите «Start»",thanks:"Спасибо!"},
+en:{faq:"FAQ",mine:"Requests",send:"Send",stores:"Stores",more:"More",hello:"Hello",search_q:"Search questions",search_s:"Store, district or address",nothing:"Nothing found",
+ai:"AI assistant",ai_sub:"Ask a question, answers follow our rules",ai_hi:"Write your question. If I cannot find an answer, I will help you send a request.\n\nPlease do not write passport, PINFL or card numbers.",ai_ph:"Your question",ai_wait:"Looking for an answer…",ai_no:"I could not find an exact answer in our rules. Send a request and a staff member will reply.",ai_busy:"The AI assistant is busy. Try again shortly.",ai_note:"AI answer, may contain mistakes",
+no_req:"You have no requests yet",new_req:"New request",kind:"Type",store:"Store",no_store:"No store",text:"Text",text_ph:"What happened? Add the application number and status so we can help faster.",add_file:"Add a photo or file",add_loc:"Add location",loc_ok:"Location added",loc_no:"Could not get the location",sending:"Sending…",
+sent:"Request received",sent_no:"Number",sent_open:"A staff member will reply soon. The answer also arrives in the bot chat.",sent_closed:"We are closed now and will review it during working hours. The answer also arrives in the bot chat.",added:"Information added to the request",view:"View request",
+dup:"You already have an open request of this type: #",dup_add:"Add to it",dup_new:"Open a new one",
+new:"New",in_progress:"In progress",answered:"Answered",closed:"Closed",queue:"Queue",place:" in line",wait:"Waiting",min:"min",staff:"Staff member",answer:"Answer",files:"Attachments",sent_at:"Sent",
+pay:"Make a payment",pay_sub:"The payment ID is in your contract payment schedule",call:"Call us",links:"Our pages",lang:"Language",partner:"Become a partner",group:"Partners group",hours:"Working hours",in_bot:"Opens in the bot",map:"Open on the map",areas:"Regions",back:"Back",
+paused:"Requests are temporarily not being accepted",reg:"Confirm your phone number",reg_sub:"To use the app, send your number through Telegram once.",reg_btn:"Send number",reg_wait:"Checking the number…",
+down:"No connection to the server",down_sub:"The app is temporarily unavailable. Refresh in a minute or use the bot menu: every section is there too.",refresh:"Refresh",to_bot:"Back to the bot",connecting:"Connecting…",outside:"Open the app inside Telegram",outside_sub:"Press the «Ilova» button in the bot.",
+e_empty:"Write some text or add a file",e_files:"Up to 10 files, 20 MB each and 45 MB in total",e_busy:"Too many taps. Please wait a little",e_send:"Could not send. Please try again",e_start:"Open the bot and press «Start» first",thanks:"Thank you!"},
+kaa:{faq:"Sorawlar",mine:"Múrájatlar",send:"Jiberiw",stores:"Dúkanlar",more:"Jáne",hello:"Sálem",search_q:"Sorawdı izleń",search_s:"Dúkan, rayon yamasa mánzil",nothing:"Hesh nárse tabılmadı",
+ai:"AI járdemshi",ai_sub:"Soraw beriń, qaǵıydalar tiykarında juwap beredi",ai_hi:"Sorawıńızdı jazıń. Juwap taba almasam, múrájat jiberiwge járdemlesemen.\n\nPasport, JShShIR yamasa karta nomerin jazbań.",ai_ph:"Sorawıńız",ai_wait:"Juwap izlenbekte…",ai_no:"Bul sorawǵa qaǵıydalarımızdan anıq juwap tappadım. Múrájat jiberseńiz, juwapker xızmetker juwap beredi.",ai_busy:"AI járdemshi házir bánt. Birazdan soń urınıp kóriń.",ai_note:"AI juwabı, qáte bolıwı múmkin",
+no_req:"Sizde házirshe múrájat joq",new_req:"Jańa múrájat",kind:"Túri",store:"Dúkan",no_store:"Dúkansız",text:"Tekst",text_ph:"Ne boldı? Arza nomeri hám jaǵdayın jazsańız, tezirek járdem beremiz.",add_file:"Súwret yamasa fayl qosıw",add_loc:"Jaylasıwdı qosıw",loc_ok:"Jaylasıw qosıldı",loc_no:"Jaylasıwdı alıp bolmadı",sending:"Jiberilmekte…",
+sent:"Múrájat qabıl etildi",sent_no:"Nomeri",sent_open:"Juwapker xızmetker tez arada juwap beredi. Juwap bot chatına da keledi.",sent_closed:"Házir jumıs waqtı emes, jumıs waqtında kórip shıǵıladı. Juwap bot chatına da keledi.",added:"Maǵlıwmat múrájatqa qosıldı",view:"Múrájattı kóriw",
+dup:"Sizde usı túrdegi ashıq múrájat bar: #",dup_add:"Usıǵan qosıw",dup_new:"Jańasın ashıw",
+new:"Jańa",in_progress:"Kórip shıǵılmaqta",answered:"Juwap berildi",closed:"Jabıldı",queue:"Náwbet",place:"-orın",wait:"Kútpekte",min:"minut",staff:"Juwapker xızmetker",answer:"Juwap",files:"Qosımshalar",sent_at:"Jiberilgen",
+pay:"Tólem etiw",pay_sub:"Tólem ID nomeri shártnama grafiginde jazılǵan",call:"Qońıraw etiw",links:"Betlerimiz",lang:"Til",partner:"Sherik bolıw",group:"Sherikler gruppası",hours:"Jumıs waqtı",in_bot:"Botta ashıladı",map:"Kartada ashıw",areas:"Aymaqlar",back:"Artqa",
+paused:"Múrájatlar waqtınsha qabıl etilmey atır",reg:"Telefon nomerińizdi tastıyıqlań",reg_sub:"Qosımshadan paydalanıw ushın nomerińizdi Telegram arqalı bir ret jiberiń.",reg_btn:"Nomerdi jiberiw",reg_wait:"Nomer tekserilmekte…",
+down:"Server menen baylanıs joq",down_sub:"Qosımsha waqtınsha islemey atır. Bir minuttan soń jańalań yamasa bottaǵı menyudan paydalanıń: barlıq bólimler ol jerde de bar.",refresh:"Jańalaw",to_bot:"Botqa qaytıw",connecting:"Jalǵanbaqta…",outside:"Qosımshanı Telegram ishinen ashıń",outside_sub:"Bottaǵı «Ilova» túymesin basıń.",
+e_empty:"Tekst jazıń yamasa fayl qosıń",e_files:"Kóbi menen 10 fayl, hár biri 20 MB hám jámi 45 MB ǵa shekem",e_busy:"Júdá tez-tez basıldı. Biraz kútiń",e_send:"Jiberip bolmadı. Qaytadan urınıp kóriń",e_start:"Aldın bottı ashıp, «Start» basıń",thanks:"Raxmet!"}};
+const LANGS = {uz:"O‘zbekcha",ru:"Русский",en:"English",kaa:"Qaraqalpaqsha"};
+let lang = store.get("lang") || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || "uz";
+if (!L[lang]) lang = "uz";
+const T = k => L[lang][k] ?? L.uz[k] ?? k;
+
+const P = {faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.8-1.1 1.6M12 16.6v.1"/>',mine:'<path d="M7 3.5h7l4 4V20.5H7zM14 3.5v4h4M10 12h5M10 16h5"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+stores:'<path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12.5v7h13v-7M10 19.5v-4h4v4"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+go:'<path d="m9 5 7 7-7 7"/>',spark:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13l-5.7-2 5.7-2zM19 16.5v4M17 18.5h4"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',clip:'<path d="m20 11.5-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.700 17.200a1.700 1.700 0 0 1-2.400-2.400L15 7"/>',
+pin:'<path d="M12 21s-6.500-5.700-6.500-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',cloud:'<path d="M7 18.500a4 4 0 0 1-.500-8A6 6 0 0 1 17.900 9a4.700 4.700 0 0 1-.400 9.500M12 12v4M12 19.500v.100"/>',phone:'<path d="M5 4h4l1.500 5-2.200 1.500a12 12 0 0 0 5.200 5.200L15 13.500l5 1.500v4c0 .600-.400 1-1 1A15 15 0 0 1 4 5c0-.600.400-1 1-1z"/>',
+card:'<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M3.500 10h17M7 15h3"/>',link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',globe:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5.500 5 11.500 0 17M12 3.500c-5 5.500-5 11.500 0 17"/>',people:'<circle cx="9" cy="8.500" r="3.500"/><path d="M3 19.500c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500M15.500 5.300a3.500 3.500 0 0 1 0 6.400M17.500 14.500c2.100.700 3.500 2.500 3.500 5"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',send:'<path d="M5 12 20 5l-5 15-3.500-6z"/>'};
+const icon = (n,c) => {const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");if(c)s.setAttribute("class",c);
+  for(const[k,v]of Object.entries({fill:"none",stroke:"currentColor","stroke-width":1.7,"stroke-linecap":"round","stroke-linejoin":"round"}))s.setAttribute(k,v);s.innerHTML=P[n];return s};
+function h(tag, props, ...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(v==null||v===false)continue;if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="cls")e.className=v;else if(k in e&&k!=="list")e[k]=v;else e.setAttribute(k,v)}
+  for(const c of kids.flat())if(c!=null&&c!==false)e.append(c);return e}
+const view=document.getElementById("view"), nav=document.getElementById("nav"), box=k=>h("span",{cls:"ico"},icon(k));
+const show=(...k)=>{view.replaceChildren(...k.flat().filter(Boolean));scrollTo(0,0)};
+const tap=()=>{try{tg.HapticFeedback.selectionChanged()}catch{}};
+let toastTimer;function toast(m){const e=document.getElementById("toast");e.textContent=m;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.hidden=true,3200)}
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:"#";
+function openUrl(u){u=safeUrl(u);if(u==="#")return;if(/^https:\/\/t\.me\//.test(u)&&tg&&tg.openTelegramLink)tg.openTelegramLink(u);else if(tg&&tg.openLink)tg.openLink(u);else open(u,"_blank","noopener")}
+function toBot(p){if(S.me&&S.me.bot&&tg){tg.openTelegramLink("https://t.me/"+S.me.bot+(p?"?start="+p:""));setTimeout(()=>tg.close(),300)}else if(tg)tg.close()}
+const fold=s=>String(s||"").toLowerCase().replace(/['’‘ʻʼ`´]/g,"");
+const when=s=>new Date(s).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(",","");
+
+/* ── server manzilini topish ── */
+let api=null;
+async function ping(url,ms=9000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url+"/api/health",{signal:c.signal,cache:"no-store"}),d=await r.json();if(r.ok&&d.ok&&(APP_ID.startsWith("__")||d.app===APP_ID))return url;throw 0}finally{clearTimeout(t)}}
+async function findApi(){
+  const clean=u=>typeof u==="string"&&/^https:\/\/[\w.-]+$/.test(u)?u:null, tried=new Map(), jobs=[];
+  const attempt=u=>{u=clean(u);if(!u)throw 0;if(!tried.has(u))tried.set(u,ping(u));return tried.get(u)};
+  if(!/\.github\.io$/.test(location.hostname))jobs.push(ping(location.origin));
+  jobs.push((async()=>attempt(new URLSearchParams(location.search).get("api")))(),(async()=>attempt(store.get("api")))());
+  if(!REPO.startsWith("__")){
+    const read=async(u,o)=>{const r=await fetch(u,{cache:"no-store",...o});if(!r.ok)throw 0;return attempt((await r.json()).api)};
+    jobs.push(read("endpoint.json?t="+Date.now()),read("https://api.github.com/repos/"+REPO+"/contents/endpoint.json",{headers:{Accept:"application/vnd.github.raw+json"}}));
+  }
+  const url=await Promise.any(jobs);if(url.startsWith("https:"))store.set("api",url);return url}
+class Fail extends Error{constructor(s,d){super(d.error);this.status=s;this.data=d}}
+async function call(path,opt={},again=true){
+  if(!api)api=await findApi().catch(()=>{throw new Fail(0,{error:"down"})});
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),opt.ms||20000);let r;
+  try{r=await fetch(api+"/api/"+path,{method:opt.body?"POST":"GET",body:opt.body instanceof FormData?opt.body:opt.body?JSON.stringify(opt.body):undefined,
+    headers:{Authorization:"tma "+initData,...(opt.body&&!(opt.body instanceof FormData)?{"Content-Type":"application/json"}:{})},signal:c.signal,cache:"no-store"})}
+  catch{api=null;if(again&&!opt.body)return call(path,opt,false);throw new Fail(0,{error:"down"})}finally{clearTimeout(t)}
+  let d;try{d=await r.json()}catch{api=null;if(again&&!opt.body)return call(path,opt,false);throw new Fail(0,{error:"down"})}
+  if(!r.ok)throw new Fail(r.status,d);return d}
+
+/* ── holat va ekranlar ── */
+const S={me:null,tab:"faq",stack:[],draft:{kind:"other",text:"",store:"",files:[],loc:null},chat:[]};
+const cached=async(key,path,draw)=>{const k=key+"_"+lang,old=S[k]||store.get(k);if(old)draw(old);else show(title(key),[1,2,3,4].map(()=>h("div",{cls:"sk"})));
+  const here=S.screen;try{const d=await call(path);S[k]=d;if(JSON.stringify(d)!==JSON.stringify(old)){if(key!=="stores")store.set(k,d);if(S.screen===here)draw(d)}}catch(e){if(!old&&S.screen===here)failed(e)}};
+const title=k=>h("h1",{},k==="faq"&&S.me&&S.me.name?T("hello")+", "+S.me.name+"!":T(k));
+function failed(e){if(e.status===403&&e.data.error==="register")return screenRegister();if(e.status===401)return message("faq",T("outside"),T("outside_sub"));
+  if(e.status===429){toast(T("e_busy"));return}
+  nav.hidden=true;S.screen="down";message("cloud",T("down"),T("down_sub"),h("button",{cls:"btn",onclick:async ev=>{const b=ev.currentTarget;b.disabled=true;b.textContent=T("connecting");api=null;await boot()}},T("refresh")),tg&&h("button",{cls:"btn alt",onclick:()=>tg.close()},T("to_bot")))}
+function message(ic,head,text,...acts){show(h("div",{cls:"center"},box(ic),h("h1",{},head),h("p",{cls:"sub"},text),...acts))}
+function go(tab){tap();S.stack=[];S.tab=tab;render()}
+function push(fn){tap();S.stack.push(fn);render()}
+function back(){S.stack.pop();render()}
+function render(){
+  const top=S.stack.at(-1),tabs=[["faq","faq"],["mine","mine"],["send","plus"],["stores","stores"],["more","more"]];
+  if(tg&&tg.BackButton)top?tg.BackButton.show():tg.BackButton.hide();
+  nav.hidden=top===screenAi;nav.firstElementChild.replaceChildren(...tabs.map(([k,i])=>h("button",{cls:k==="send"?"add":"",onclick:()=>go(k),"aria-current":S.tab===k?"page":null},icon(i),h("span",{},T(k)))));
+  S.screen={};document.documentElement.lang=lang;(top||{faq:screenFaq,mine:screenMine,send:screenSend,stores:screenStores,more:screenMore}[S.tab])()}
+const backLink=()=>!(tg&&tg.BackButton&&tg.isVersionAtLeast&&tg.isVersionAtLeast("6.1"))&&h("button",{cls:"back",onclick:back},icon("go"),T("back"));
+const pausedNote=()=>S.me.paused&&h("div",{cls:"note"},h("b",{},T("paused")),S.me.paused_reason&&h("p",{},S.me.paused_reason));
+function search(ph,on){let t;return h("div",{cls:"search"},icon("search"),h("input",{cls:"field",type:"search",placeholder:ph,"aria-label":ph,enterKeyHint:"search",oninput:e=>{const v=e.target.value;clearTimeout(t);t=setTimeout(()=>on(v),120)}}))}
+
+function screenFaq(){cached("faq","faq",d=>{
+  const list=h("div",{cls:"card"}),draw=q=>{q=fold(q).trim();const f=d.filter(i=>!q||q.split(/\s+/).every(w=>fold(i.q+" "+i.a).includes(w)));
+    list.replaceChildren(...(f.length?f.map(i=>h("details",{},h("summary",{},h("span",{},i.q),icon("go")),h("div",{cls:"pre"},i.a))):[h("div",{cls:"empty"},T("nothing"))]))};draw("");
+  show(title("faq"),pausedNote(),S.me.ai&&h("button",{cls:"hero",onclick:()=>push(screenAi)},icon("spark"),h("div",{},h("b",{},T("ai")),h("span",{},T("ai_sub")))),search(T("search_q"),draw),list)})}
+
+const tag=s=>h("span",{cls:"tag "+s},T(s));
+function screenMine(){cached("mine","requests",d=>show(title("mine"),d.length?h("div",{cls:"card"},d.map(r=>h("button",{cls:"row",onclick:()=>push(()=>screenRequest(r.id))},
+    h("div",{cls:"grow"},h("div",{},h("span",{cls:"num"},"#"+r.number)," ",tag(r.status)),h("div",{cls:"sub cut"},r.kind+(r.text?" · "+r.text:"")),h("div",{cls:"sub"},when(r.created)+(r.queue?" · "+T("queue")+": "+r.queue+T("place"):""))),icon("go","end"))))
+  :h("div",{cls:"card empty"},h("p",{},T("no_req"))),!d.length&&h("button",{cls:"btn",style:"margin-top:12px",onclick:()=>go("send")},T("new_req"))))}
+async function screenRequest(id){const here=S.screen;show(backLink(),h("div",{cls:"sk"}),h("div",{cls:"sk"}));
+  try{const r=await call("requests/"+id);if(S.screen!==here)return;const line=(k,v)=>v&&h("div",{cls:"row"},h("div",{cls:"grow"},h("div",{cls:"sub"},T(k)),h("div",{},v)));
+    show(backLink(),h("h1",{},"#"+r.number),h("div",{cls:"stack"},r.answer&&h("div",{cls:"card pad",style:"background:var(--tint)"},h("div",{cls:"sub"},T("answer")),h("div",{cls:"pre"},r.answer)),
+      h("div",{cls:"card pad"},tag(r.status),h("div",{cls:"pre",style:"margin-top:10px"},r.text||"—")),
+      h("div",{cls:"card"},line("kind",r.kind),line("sent_at",when(r.created)),line("queue",r.queue&&r.queue+T("place")),line("wait",r.wait>0&&r.wait+" "+T("min")),line("staff",r.staff),line("files",r.files.join(", ")))))}
+  catch(e){if(S.screen===here)failed(e)}}
+
+function screenSend(){const d=S.draft,me=S.me;if(me.paused)return message("clock",T("paused"),me.paused_reason||"",h("button",{cls:"btn alt",onclick:()=>go("faq")},T("faq")));
+  const files=h("div",{cls:"stack"}),input=h("input",{type:"file",multiple:true,hidden:true,onchange:()=>{const all=[...d.files,...input.files];input.value="";
+      if(all.length>10||all.some(f=>f.size>20971520)||all.reduce((s,f)=>s+f.size,0)>47185920)return toast(T("e_files"));d.files=all;drawFiles()}});
+  const drawFiles=()=>files.replaceChildren(...d.files.map((f,i)=>h("div",{cls:"file"},h("span",{cls:"grow cut",style:"flex:1"},f.name),h("button",{type:"button","aria-label":"×",onclick:()=>{d.files.splice(i,1);drawFiles()}},icon("x")))));drawFiles();
+  const kinds=h("div",{cls:"chips"}),drawKinds=()=>kinds.replaceChildren(...Object.entries(me.kinds).map(([k,v])=>h("button",{type:"button",cls:"chip","aria-pressed":String(d.kind===k),onclick:()=>{tap();d.kind=k;drawKinds()}},v)));drawKinds();
+  const loc=h("button",{type:"button",cls:"btn alt",onclick:async()=>{d.loc=await locate();if(!d.loc)toast(T("loc_no"));drawLoc()}}),drawLoc=()=>loc.replaceChildren(icon(d.loc?"ok":"pin"),T(d.loc?"loc_ok":"add_loc"));drawLoc();
+  const send=h("button",{cls:"btn",onclick:()=>submit(send)},T("send"));
+  show(h("h1",{},T("new_req")),h("label",{cls:"cap",style:"margin-top:0"},T("kind")),kinds,
+    me.stores.length>0&&[h("label",{cls:"cap",htmlFor:"st"},T("store")),h("select",{cls:"field",id:"st",onchange:e=>d.store=e.target.value},h("option",{value:""},T("no_store")),me.stores.map(s=>h("option",{value:s.id,selected:String(s.id)===d.store},s.name+" — "+s.address)))],
+    h("label",{cls:"cap",htmlFor:"tx"},T("text")),h("textarea",{cls:"field",id:"tx",maxLength:4000,placeholder:T("text_ph"),value:d.text,oninput:e=>d.text=e.target.value}),
+    h("div",{cls:"stack",style:"margin-top:10px"},files,h("button",{type:"button",cls:"btn alt",onclick:()=>input.click()},icon("clip"),T("add_file")),loc,input,send))}
+function locate(){return new Promise(ok=>{const web=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),()=>ok(null),{timeout:12000}):ok(null),m=tg&&tg.isVersionAtLeast&&tg.isVersionAtLeast("8.0")&&tg.LocationManager;
+  if(!m)return web();const get=()=>m.isLocationAvailable?m.getLocation(p=>p?ok([p.latitude,p.longitude]):ok(null)):web();try{m.isInited?get():m.init(get)}catch{web()}})}
+async function submit(btn,extra={}){const d=S.draft;if(!d.text.trim()&&!d.files.length)return toast(T("e_empty"));
+  const f=new FormData();for(const[k,v]of Object.entries({kind:d.kind,text:d.text,store:d.store,lat:d.loc?d.loc[0]:"",lon:d.loc?d.loc[1]:"",...extra}))f.append(k,v);d.files.forEach(x=>f.append("file",x,x.name));
+  btn.disabled=true;btn.textContent=T("sending");
+  try{const r=await call("requests",{body:f,ms:180000});S.draft={kind:"other",text:"",store:"",files:[],loc:null};S["mine_"+lang]=null;store.set("mine_"+lang,null);try{tg.HapticFeedback.notificationOccurred("success")}catch{}
+    message("ok",r.added?T("added"):T("sent"),r.open_now?T("sent_open"):T("sent_closed"),h("p",{},T("sent_no")+": ",h("span",{cls:"num"},"#"+r.number)),h("button",{cls:"btn",onclick:()=>{S.tab="mine";push(()=>screenRequest(r.id))}},T("view")))}
+  catch(e){btn.disabled=false;btn.textContent=T("send");const c=e.data&&e.data.error;
+    if(c==="duplicate")return message("mine",T("dup")+e.data.number,"",h("button",{cls:"btn",onclick:ev=>submit(ev.currentTarget,{append:e.data.id})},T("dup_add")),h("button",{cls:"btn alt",onclick:ev=>submit(ev.currentTarget,{force:1})},T("dup_new")),h("button",{cls:"back",onclick:render},T("back")));
+    if(c==="paused"){S.me.paused=true;S.me.paused_reason=e.data.message;return render()}
+    if(c==="register")return screenRegister();
+    toast(T({files:"e_files",http:"e_files",start_bot:"e_start",busy:"e_busy",empty:"e_empty"}[c]||"e_send"))}}
+
+function screenStores(){cached("stores","stores",d=>{const list=h("div",{}),row=s=>h("button",{cls:"row",onclick:()=>push(()=>screenStore(s,d))},h("div",{cls:"grow"},h("div",{},s[1]),h("div",{cls:"sub"},d.areas[s[2]][1]+", "+s[3])),icon("go","end"));
+  const regions=[...new Set(d.areas.map(a=>a[0]))],count=r=>d.stores.filter(s=>d.areas[s[2]][0]===r).length;
+  const draw=q=>{q=fold(q).trim();if(!q)return list.replaceChildren(h("h2",{},T("areas")),h("div",{cls:"card"},regions.map(r=>h("button",{cls:"row",onclick:()=>push(()=>screenRegion(r,d))},h("span",{cls:"grow"},r),h("span",{cls:"sub num"},String(count(r))),icon("go","end")))));
+    const f=d.stores.filter(s=>q.split(/\s+/).every(w=>fold(s[1]+" "+d.areas[s[2]].join(" ")+" "+s[3]).includes(w))).slice(0,60);list.replaceChildren(h("div",{cls:"card"},f.length?f.map(row):h("div",{cls:"empty"},T("nothing"))))};draw("");
+  show(title("stores"),search(T("search_s"),draw),list)})}
+function screenRegion(r,d){const ids=d.areas.map((a,i)=>[a,i]).filter(([a])=>a[0]===r);show(backLink(),h("h1",{},r),h("div",{cls:"card"},ids.map(([a,i])=>{const f=d.stores.filter(s=>s[2]===i);
+  const e=h("details",{},h("summary",{},h("span",{},a[1]),h("span",{cls:"sub num",style:"flex:none"},String(f.length)),icon("go")));e.addEventListener("toggle",()=>{if(e.open&&e.children.length<2)e.append(...f.map(s=>h("button",{cls:"row",onclick:()=>push(()=>screenStore(s,d))},h("div",{cls:"grow"},h("div",{},s[1]),h("div",{cls:"sub"},s[3])),icon("go","end"))))});return e})))}
+function screenStore(s,d){const tel=String(s[4]||"").replace(/[^\d+]/g,"");show(backLink(),h("h1",{},s[1]),h("div",{cls:"card"},h("div",{cls:"row"},box("pin"),h("div",{cls:"grow"},h("div",{},s[3]||"—"),h("div",{cls:"sub"},d.areas[s[2]].join(", ")))),
+  tel.length>8&&h("a",{cls:"row",href:"tel:"+tel},box("phone"),h("div",{cls:"grow"},h("div",{},s[4]),h("div",{cls:"sub"},T("call"))))),
+  s[5]!=null&&s[6]!=null&&h("button",{cls:"btn",style:"margin-top:12px",onclick:()=>openUrl("https://yandex.com/maps/?pt="+s[6]+","+s[5]+"&z=17&l=map")},T("map")))}
+
+function screenMore(){cached("more","info",d=>{const link=(i,n,s,f)=>h("button",{cls:"row",onclick:f},box(i),h("div",{cls:"grow"},h("div",{},n),s&&h("div",{cls:"sub"},s)),icon("go","end"));
+  show(title("more"),d.payments.length>0&&[h("h2",{},T("pay")),h("div",{cls:"card"},h("div",{cls:"pad sub"},T("pay_sub")),d.payments.map(p=>link("card",p.name,"",()=>openUrl(p.url))))],
+    h("h2",{},T("call")),h("div",{cls:"card"},h("div",{cls:"row"},box("clock"),h("div",{cls:"grow"},h("div",{},S.me.hours.join(" – ")),h("div",{cls:"sub"},T("hours")))),d.phones.map(p=>h("a",{cls:"row",href:"tel:"+p.value},box("phone"),h("div",{cls:"grow"},h("div",{},p.text),h("div",{cls:"sub"},p.name))))),
+    h("h2",{},T("links")),h("div",{cls:"card"},S.me.partner?link("people",T("group"),T("in_bot"),()=>toBot("group")):link("people",T("partner"),T("in_bot"),()=>toBot("partner")),d.links.map(l=>link("link",l.name,"",()=>openUrl(l.url)))),
+    h("h2",{},T("lang")),h("div",{cls:"chips"},Object.entries(LANGS).map(([k,v])=>h("button",{cls:"chip","aria-pressed":String(k===lang),onclick:async()=>{if(k===lang)return;tap();try{await call("lang",{body:{lang:k}});lang=k;store.set("lang",k);S.me=await call("me");render()}catch(e){failed(e)}}},v))))})}
+
+function screenAi(){const log=h("div",{cls:"stack",style:"padding-bottom:24px"}),field=h("textarea",{cls:"field",placeholder:T("ai_ph"),"aria-label":T("ai_ph"),maxLength:1000,rows:1,onkeydown:e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask()}}});
+  const toReq=q=>h("button",{onclick:()=>{S.draft.text=q;go("send")}},T("new_req"));
+  const bubble=m=>m.me?h("div",{cls:"msg me"},m.me):h("div",{cls:"msg ai"},m.text,m.source&&h("div",{cls:"sub"},m.source),m.q&&h("div",{cls:"acts"},m.id&&[["👍",true],["👎",false]].map(([x,up])=>h("button",{onclick:e=>{e.currentTarget.parentNode.querySelectorAll("button").forEach(b=>{if(b.textContent.length<4)b.remove()});m.id=null;toast(T("thanks"));call("ai/vote",{body:{id:m.vid,up}}).catch(()=>{})},"aria-label":x},x)),toReq(m.q)),m.ok&&h("div",{cls:"sub"},T("ai_note")));
+  const draw=()=>{log.replaceChildren(bubble({text:T("ai_hi")}),...S.chat.map(bubble));setTimeout(()=>scrollTo(0,document.body.scrollHeight),30)};
+  const btn=h("button",{cls:"btn","aria-label":T("send")},icon("send"));
+  async function ask(){const q=field.value.trim();if(q.length<2||btn.disabled)return;field.value="";btn.disabled=true;const wait={text:T("ai_wait")};S.chat.push({me:q},wait);draw();
+    try{const r=await call("ai",{body:{question:q},ms:60000});Object.assign(wait,{text:r.answered?r.text:T("ai_no"),source:r.source,ok:r.answered,id:r.answered?r.id:null,vid:r.id,q})}
+    catch(e){Object.assign(wait,{text:e.status?T("ai_busy"):T("down"),q})}btn.disabled=false;if(log.isConnected)draw()}
+  show(backLink(),h("h1",{},T("ai")),log,h("div",{cls:"ask"},h("form",{onsubmit:e=>{e.preventDefault();ask()}},field,btn)));draw()}
+
+function screenRegister(){nav.hidden=true;S.screen="reg";const b=h("button",{cls:"btn",onclick:()=>{if(!tg.requestContact)return tg.close();tg.requestContact(async ok=>{if(!ok)return;b.disabled=true;b.textContent=T("reg_wait");
+    for(let i=0;i<10;i++){await new Promise(r=>setTimeout(r,1300));try{S.me=await call("me");if(S.me.registered)return enter()}catch{}}b.disabled=false;b.textContent=T("reg_btn")})}},T("reg_btn"));message("phone",T("reg"),T("reg_sub"),b)}
+function enter(){if(!S.me.registered)return screenRegister();S.stack=[];render()}
+async function boot(){try{S.me=await call("me");if(S.me.registered&&L[S.me.lang])lang=S.me.lang;store.set("lang",lang);enter()}catch(e){failed(e)}}
+
+function theme(){const dark=tg&&initData?tg.colorScheme==="dark":false;document.documentElement.classList.toggle("dark",dark);try{tg.setHeaderColor("secondary_bg_color");tg.setBackgroundColor("secondary_bg_color")}catch{}}
+if(tg){tg.ready();tg.expand();theme();tg.onEvent("themeChanged",theme);tg.BackButton&&tg.BackButton.onClick(back);try{tg.disableVerticalSwipes()}catch{}}
+if(!initData)message("send",T("outside"),T("outside_sub"));
+else{show(h("div",{cls:"sk",style:"height:34px;width:60%"}),[1,2,3,4,5].map(()=>h("div",{cls:"sk"})));boot()}
+</script>
+</body>
+</html>
