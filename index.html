@@ -418,7 +418,7 @@ function screenAi(){const log=h("div",{cls:"stack",style:"padding-bottom:24px"})
   let photo=null,busy=false,rec=null;
   const toReq=m=>h("button",{onclick:()=>{S.draft.text=m.q;if(m.file)S.draft.files=[m.file];go("send")}},T("new_req"));
   const bubble=m=>m.me!=null?h("div",{cls:"msg me"},m.src&&h("img",{src:m.src,alt:""}),m.voice&&h("div",{cls:"time",style:"text-align:left;margin:0 0 3px"},"🎤 "+T("ai_heard")),m.me):m.wait?h("div",{cls:"msg ai"},h("span",{cls:"typing",role:"status","aria-label":"…"},h("i"),h("i"),h("i"))):
-    h("div",{cls:"msg ai"},m.text,m.source&&h("div",{cls:"sub"},m.source),m.q!=null&&h("div",{cls:"acts"},m.id&&[["👍",true],["👎",false]].map(([x,up])=>h("button",{onclick:e=>{e.currentTarget.parentNode.querySelectorAll("button").forEach(b=>{if(b.textContent.length<4)b.remove()});m.id=null;toast(T("thanks"));call("ai/vote",{body:{id:m.vid,up}}).catch(()=>{})},"aria-label":x},x)),m.ok&&S.me.ai_voice&&m.vid&&!m.play&&h("button",{"aria-label":T("listen"),onclick:()=>{m.play=true;draw()}},"🔊"),toReq(m)),m.play&&speech(m));
+    h("div",{cls:"msg ai"},m.text,m.q!=null&&h("div",{cls:"acts"},m.id&&[["👍",true],["👎",false]].map(([x,up])=>h("button",{onclick:e=>{e.currentTarget.parentNode.querySelectorAll("button").forEach(b=>{if(b.textContent.length<4)b.remove()});m.id=null;toast(T("thanks"));call("ai/vote",{body:{id:m.vid,up}}).catch(()=>{})},"aria-label":x},x)),m.ok&&S.me.ai_voice&&m.vid&&!m.play&&h("button",{"aria-label":T("listen"),onclick:()=>{m.play=true;draw()}},"🔊"),toReq(m)),m.play&&speech(m));
   const speech=m=>{if(m.audio)return m.audio;const a=h("audio",{controls:true,style:"margin-top:10px"}),box=h("div",{},h("span",{cls:"typing",role:"status","aria-label":"…"},h("i"),h("i"),h("i")));m.audio=box;
     blobUrl("ai/speak/"+m.vid).then(u=>{a.src=u;box.replaceChildren(a);a.play().catch(()=>{});end()}).catch(()=>{m.play=false;m.audio=null;toast(T("e_listen"));if(log.isConnected)draw()});return box};
   const end=()=>scrollTo(0,document.body.scrollHeight),draw=()=>{log.replaceChildren(bubble({text:T("ai_hi")}),...S.chat.map(bubble));setTimeout(end,30)};
@@ -427,7 +427,7 @@ function screenAi(){const log=h("div",{cls:"stack",style:"padding-bottom:24px"})
     const t=setInterval(()=>{i+=step;el.textContent=words.slice(0,i).join("");end();if(i>=words.length||!log.isConnected){clearInterval(t);ok()}},33)});
   const lock=v=>{busy=v;[btn,mic,cam].forEach(b=>b.disabled=v)};
   async function reply(question,path,body,file,aloud){const m={wait:true};S.chat.push(m);draw();lock(true);let out;
-    try{const r=await call(path,{body,ms:90000});out={text:r.answered?r.text:T("ai_no"),source:r.source,ok:r.answered,id:r.answered?r.id:null,vid:r.id,q:question,file,play:!!(aloud&&r.answered&&S.me.ai_voice)}}
+    try{const r=await call(path,{body,ms:90000});out={text:r.answered?r.text:T("ai_no"),ok:r.answered,id:r.answered?r.id:null,vid:r.id,q:question,file,play:!!(aloud&&r.answered&&S.me.ai_voice)}}
     catch(e){out={text:e.status===429?T("e_busy"):e.status?T("ai_busy"):T("down"),q:question,file}}
     await reveal(m,out.text);delete m.wait;Object.assign(m,out);lock(false);if(log.isConnected)draw()}
   async function ask(){const q=field.value.trim();if(busy||!photo&&q.length<2)return;field.value="";
