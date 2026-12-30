@@ -7,6 +7,87 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://telegram.org https://unpkg.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BirZum hamkorlar</title>
+<script>/* Yangi o'zbek lotin alifbosi (O'RQ-1184, 2026-yil 21-oktabr): o' → ö, g' → ğ, sh → ş, ch → ç.
+   Sahifada ko'rinadigan hamma matnni o'giradi: tayyor sahifa ham, keyin chizilgani ham. Baza, manzil, maydon qiymati va parollarga tegmaydi.
+   Qoidalari app/alifbo.py bilan bir xil. Tegilmaydigan joy: <code>, <pre>, translate="no", .notranslate. */
+(() => {
+  "use strict";
+  if (window.Alifbo) return;
+  const AP = "'\u2018\u2019\u02BB\u02BC`\u00B4";
+  const SAQLA = "https?://\\S+|www\\.\\S+|[\\w.+-]+@[\\w.-]+|@\\w+|(?<![\\w<])/[A-Za-z_][\\w/.-]*|\\b[A-Za-z]:\\\\\\S*|\\w*_\\w*|\\b[\\w-]+\\.(?:xlsx?|csv|pdf|py|bat|ps1|md|json|zip|png|jpe?g|docx?|html?|js|env|exe|log|txt|uz|com|ru|org|net|io)\\b|(?=\\w*\\d)(?=\\w*[A-Za-z])\\w+|&#?\\w+;";
+  const RE = new RegExp(`(${SAQLA})|([A-Za-z${AP}]+)`, "g");
+  const BEGONA = /^(dashboard|chrome|cashback|refresh|screenshot|cache|branch|search|launch|touch|flash|dispatch|sheet|merchant|exchange|batch|patch|chart|channel|technolog|chatgpt|chevrolet|chery|bosch|porsche|toshiba|shivaki|hitachi|sharepoint|publish|finish|english|short(?!l)|charge|shift|cherry|schedul|fetch|attach|superbranch|charset|change)|^(push|hash|shop|shopping|tech|sharp|match|cash|rush|sha)$/i;
+  const LAT = /[A-Za-z]/, A1 = new RegExp(`o[${AP}](?=[A-Za-z])`, "gi"), G1 = new RegExp(`g[${AP}](?=[A-Za-z])`, "gi"), G2 = new RegExp(`g[${AP}]$`, "i"), BOSH = new RegExp(`^[${AP}]+`);
+  const soz = w => {
+    const t = w.replace(BOSH, "");
+    if (/w|c(?!h)/i.test(t) || BEGONA.test(t)) return w;
+    let x = w.replace(A1, m => m[0] === "o" ? "ö" : "Ö").replace(G1, m => m[0] === "g" ? "ğ" : "Ğ");
+    if (!BOSH.test(w)) x = x.replace(G2, m => m[0] === "g" ? "ğ" : "Ğ");
+    return x.replace(/sh/g, "ş").replace(/S[hH]/g, "Ş").replace(/ch/g, "ç").replace(/C[hH]/g, "Ç");
+  };
+  const KERAK = new RegExp(`[sc]h|[og][${AP}]`, "i");
+  const yangi = s => typeof s === "string" && KERAK.test(s) ? s.replace(RE, (m, bor) => bor !== undefined ? m : LAT.test(m) ? soz(m) : m) : s;
+  const JUFT = { "ö": "o'", "Ö": "O'", "ğ": "g'", "Ğ": "G'", "ş": "sh", "ç": "ch" };
+  /* Qidiruv uchun: yangi harfni eskisiga qaytaradi, tutuq belgilarini bir xil qiladi. Odam qaysi alifboda yozsa ham topiladi. */
+  const eskiHarf = s => s.replace(/[ŞÇ]/g, (m, i, t) => (m === "Ş" ? "S" : "C") + (/[A-ZÖĞŞÇ]/.test(t[i + 1] || "") || (/[A-ZÖĞŞÇ]/.test(t[i - 1] || "") && !/[a-zöğşç]/.test(t[i + 1] || "")) ? "H" : "h")).replace(/[öÖğĞşç]/g, m => JUFT[m]);
+  const eski = s => eskiHarf(String(s ?? "")).replace(new RegExp(`[${AP}]`, "g"), "'");
+  window.Alifbo = { yangi, eski, qidir: s => eski(s).toLowerCase() };
+
+  const OCHIQ = "title,placeholder,aria-label,alt,label,data-tip,data-sorash,data-izoh,data-savol,data-confirm,data-title,data-label,data-hint,data-nom,data-text,data-msg";
+  const q = document.currentScript, ATR = [...new Set((OCHIQ + "," + (q?.dataset.atr || "")).split(",").filter(Boolean))].filter(a => !(q?.dataset.siz || "").split(",").includes(a));
+  const YOPIQ = "script,style,textarea,code,pre,kbd,samp,noscript,[translate=no],.notranslate,[contenteditable=true],[contenteditable='']";
+  const tilmi = () => { const l = (document.documentElement.lang || "uz").toLowerCase(); return l.startsWith("uz") && !l.includes("cyrl"); };
+  const matn = n => {
+    const p = n.parentNode, x = yangi(n.data);
+    if (x === n.data || !p || p.closest?.(YOPIQ)) return;
+    if (p.nodeName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.value);      // matni emas, asl qiymati yuborilsin
+    n.data = x;
+  };
+  const atr = (e, a) => { const v = e.getAttribute(a); if (v) { const x = yangi(v); if (x !== v && !e.closest(YOPIQ)) e.setAttribute(a, x); } };
+  const TUGMA = /^(button|submit|reset)$/;
+  const belgi = e => { for (const a of ATR) if (e.hasAttribute(a)) atr(e, a); if (e.nodeName === "INPUT" && TUGMA.test(e.type)) atr(e, "value"); };
+  const kez = r => {
+    if (r.nodeType === 3) return matn(r);
+    if (r.nodeType !== 1 && r.nodeType !== 9 && r.nodeType !== 11) return;
+    if (r.nodeType === 1) { if (r.closest(YOPIQ) && r.nodeName !== "TEXTAREA") return; belgi(r); }
+    const w = document.createTreeWalker(r, 5), t = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeType === 3 ? t.push(n) : belgi(n);
+    t.forEach(matn);
+  };
+  const sozla = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATR };
+  const kuzat = root => {
+    if (tilmi()) kez(root);
+    new MutationObserver(ms => {
+      if (!tilmi()) return;
+      for (const m of ms) if (m.type === "childList") m.addedNodes.forEach(kez); else if (m.type === "characterData") matn(m.target); else atr(m.target, m.attributeName);
+    }).observe(root, sozla);
+  };
+  kuzat(document);
+  const soya = Element.prototype.attachShadow;
+  if (soya) Element.prototype.attachShadow = function (o) { const r = soya.call(this, o); kuzat(r); return r; };
+  for (const f of ["alert", "confirm", "prompt"]) { const o = window[f]; if (o) window[f] = (t, ...a) => o.call(window, tilmi() ? yangi(String(t ?? "")) : t, ...a); }
+  const C = window.CanvasRenderingContext2D?.prototype;
+  if (C) for (const f of ["fillText", "strokeText", "measureText"]) { const o = C[f]; C[f] = function (t, ...a) { return o.call(this, tilmi() ? yangi(String(t)) : t, ...a); }; }
+  /* Odam yangi harfda yozgani bazaga eski yozuvda boradi: qidiruv va solishtirish bir xil ishlaydi. Parolga tegilmaydi. */
+  document.addEventListener("formdata", e => {
+    const yopiq = new Set([...e.target.elements].filter(x => x.type === "password").map(x => x.name)), f = e.formData;
+    for (const k of new Set(f.keys())) {
+      const a = f.getAll(k);
+      if (yopiq.has(k) || !a.some(v => typeof v === "string" && /[öÖğĞşŞçÇ]/.test(v))) continue;
+      f.delete(k); a.forEach(v => f.append(k, typeof v === "string" ? eskiHarf(v) : v));
+    }
+  });
+  /* fetch: qidiruv so'zi va JSON ham eski yozuvda ketadi (parolli so'rovga tegilmaydi) */
+  const F = window.fetch, YOL = { "%C3%B6": "o%27", "%C3%96": "O%27", "%C4%9F": "g%27", "%C4%9E": "G%27", "%C5%9F": "sh", "%C5%9E": "Sh", "%C3%A7": "ch", "%C3%87": "Ch" };
+  if (F) window.fetch = function (u, o) {
+    if (typeof u === "string" && /%C[345]%/i.test(u)) u = u.replace(/%C3%[B9]6|%C4%9[FE]|%C5%9[FE]|%C3%[A8]7/gi, m => YOL[m.toUpperCase()]);
+    if (o && typeof o.body === "string" && /[öÖğĞşŞçÇ]/.test(o.body) && !/parol|passw/i.test(o.body)) o = { ...o, body: eskiHarf(o.body) };
+    return F.call(this, u, o);
+  };
+  const B = window.Notification;
+  if (B) window.Notification = new Proxy(B, { construct: (T, [t, o]) => new T(yangi(t), o && o.body ? { ...o, body: yangi(o.body) } : o) });
+})();
+</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:var(--tg-theme-secondary-bg-color,#eef2f0);--card:var(--tg-theme-section-bg-color,var(--tg-theme-bg-color,#fff));--text:var(--tg-theme-text-color,#14211b);
@@ -224,7 +305,7 @@ let toastTimer;function toast(m){const e=document.getElementById("toast");e.text
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:"#";
 function openUrl(u){u=safeUrl(u);if(u==="#")return;if(/^https:\/\/t\.me\//.test(u)&&tg&&tg.openTelegramLink)tg.openTelegramLink(u);else if(tg&&tg.openLink)tg.openLink(u);else open(u,"_blank","noopener")}
 function toBot(p){if(S.me&&S.me.bot&&tg){tg.openTelegramLink("https://t.me/"+S.me.bot+(p?"?start="+p:""));setTimeout(()=>tg.close(),300)}else if(tg)tg.close()}
-const fold=s=>String(s||"").toLowerCase().replace(/['’‘ʻʼ`´]/g,"");
+const fold=s=>Alifbo.qidir(s).replace(/['’‘ʻʼ`´]/g,"");
 const when=s=>new Date(s).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(",","");
 
 /* ── server manzilini topish ── */
